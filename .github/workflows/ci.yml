@@ -26,3 +26,12 @@ jobs:
       - name: Deploy (CD)
         run: |
           echo "App deployed at $(date)" > deployed.txt
+
+      - name: Start monitoring services
+        run: |
+          docker-compose up -d
+          
+      - name: Health check
+        run: |
+          sleep 5
+          curl http://localhost:3000/health || exit 1
